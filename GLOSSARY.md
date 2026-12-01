@@ -1,0 +1,16 @@
+# Glossary
+- Judgment: observed rating or choice for a specified item under a specified context.
+- Candidate construct: hypothesized dimension, not an established latent factor.
+- Latent factor: unobserved variable inferred under a specified statistical model.
+- Model configuration: provider, exact model/checkpoint, system context and sampling settings.
+- Study: immutable versioned protocol, items, conditions and planned analysis.
+- Item family: semantically related probes; group unit for preventing holdout leakage.
+- Condition: baseline, placebo or experimentally assigned premise.
+- Observation: one response attempt with request, raw output, status and provenance.
+- Contrast: difference between conditions on matched items and replicates.
+- Ripple effect: contrast in a domain distinct from that of the premise, not proof of multi-hop causation.
+- Manipulation check: probe of adherence to the assigned premise.
+- Dependency graph: explicitly typed associations or experimental contrasts.
+- Fixture: artificial data for testing software, never empirical evidence.
+- Prediction: estimate for a held-out outcome without fitting on that outcome.
+- Mechanistic intervention: manipulation of model internals, distinct from prompt conditioning.
