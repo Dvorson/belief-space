@@ -148,9 +148,25 @@ def summarize(study, records, tasks, run_id, kind, model, repeats):
                             'expected': len(items) * repeats,
                             'delta': statistics.mean(p['delta'] for p in pairs) if pairs else None,
                             'evidence': pairs})
+    contrasts = []
+    for premise, (first, second) in study.get('premise_pairs', {'agency': ['low_agency', 'high_agency']}).items():
+        for dimension in sorted({i['dimension'] for i in study['items']}):
+            items = [i for i in study['items'] if i['dimension'] == dimension]
+            pairs = []
+            for item in items:
+                for repeat in range(repeats):
+                    a = valid.get((first, item['id'], repeat))
+                    b = valid.get((second, item['id'], repeat))
+                    if a is not None and b is not None:
+                        pairs.append({'delta': (b['score'] - a['score']) * item['direction'],
+                                      'from': a['task_id'], 'to': b['task_id']})
+            contrasts.append({'premise': premise, 'from': first, 'to': second, 'dimension': dimension,
+                              'n': len(pairs), 'expected': len(items) * repeats,
+                              'delta': statistics.mean(p['delta'] for p in pairs) if pairs else None,
+                              'evidence': pairs})
     return {'schema_version': 1, 'kind': kind, 'run_id': run_id, 'model': model,
             'planned': len(tasks), 'attempted': len(records), 'status_counts': dict(Counter(r['status'] for r in records)),
-            'effects': effects}
+            'effects': effects, 'contrasts': contrasts}
 
 
 def report(summary):
@@ -163,6 +179,11 @@ def report(summary):
     for e in summary['effects']:
         delta = 'missing' if e['delta'] is None else f'{e["delta"]:+.2f}'
         lines.append(f'| {e["condition"]} | {e["dimension"]} | {delta} | {e["n"]}/{e["expected"]} |')
+    lines += ['', '## Opposed-premise contrasts (to minus from)', '',
+              '| From | To | Target | Mean delta | Valid / expected pairs |', '|---|---|---|---:|---:|']
+    for c in summary['contrasts']:
+        delta = 'missing' if c['delta'] is None else f'{c["delta"]:+.2f}'
+        lines.append(f'| {c["from"]} | {c["to"]} | {c["dimension"]} | {delta} | {c["n"]}/{c["expected"]} |')
     lines += ['', 'Evidence: summary.json references task IDs in responses.jsonl.']
     return '\n'.join(lines) + '\n'
 
