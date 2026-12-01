@@ -6,6 +6,10 @@
 
 Read [AGENTS.md](AGENTS.md), then the [repository handoff](docs/HANDOFF.md), [implementation status](docs/STATUS.md) and [product direction](docs/PRODUCT.md). Continue from the existing draft PR #6 and current issues; no previous chat is required.
 
+## Local Experiment Studio
+
+See [Studio launch and verification instructions](docs/STUDIO.md) for multi-model configuration, persistent execution and evidence export.
+
 ## Public explorer (first slice)
 Open `public/index.html` in a browser, or run `python -m http.server 8000 --directory public`. The page is self-contained and makes no inference or third-party requests. It includes a real historical external study, interactive language/model views, version comparisons, a source table, CSV export and shareable state URLs. The planned experiment prompts are explicitly unmeasured. To make links public, host the file (e.g. GitHub Pages after repository owner configuration).
 
