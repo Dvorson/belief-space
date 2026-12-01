@@ -1,5 +1,26 @@
-# Implementation status
-Current branch: research/spec-and-tracer. Parent #1; public pivot #5.
-PUBLIC-01A: public/index.html and browser acceptance tests committed on this branch. External NIST dataset verified against Table 7.5 (page 55) of the September 2025 report. Local/remote test results to be recorded in the PR; not yet marked verified. No hosted deployment verified.
-S01 (#2), DISC-01A (#3), DISC-02A (#4): prior local prototype tests reported; source tree integration remains incomplete, so issues remain open. No empirical model inference paid for or performed by this project. No scientific claims validated by our own experiments.
-Next: verify browser tests and PR; integrate runner and obtain approval for live model endpoints; run the first matched first-party study. Public stories must clearly label published external vs first-party measured vs fixture/prediction.
+# Implementation status — repository handoff
+
+Updated 2026-12-01. Active branch `research/spec-and-tracer`; draft PR #6 targeting main. Re-check actual remote refs and PR before resuming. Code baseline for public implementation: ba49d4ad2c12b73b8961aca4d8bd8da82df4ae15. The handoff update makes earlier prototype blobs reachable in the Git tree, but does not validate them on a fresh checkout. No merge or deployment verified.
+
+| Work item | Tracking | State | Evidence / next gate |
+|---|---|---|---|
+| Research program & architecture | #1 | Spec committed | SPEC.md, ROADMAP.md, GLOSSARY.md, ADRs; ongoing |
+| Public strategy | #5 | Spec committed | PRODUCT.md and PUBLIC.md; public impact takes scheduling priority |
+| PUBLIC-01A published-data explorer | #5, PR #6 | Code committed; verification pending | public/index.html, tests/test_public.py; independently audit NIST table, run browser tests, CI and review |
+| S01 runner | #2 | Partial source recovered; verification pending | research/prototype/experiment.py exact blob 580a1bc89e4b2ff1bd36aa4be3003a1ede73cb22; missing original study JSONs/tests; reconstruct and test against mock HTTP |
+| S02 resume | roadmap | Not implemented | Required before long live runs; no duplicate completed attempts |
+| DISC-01A | #3 | Partial source recovered; verification pending | research/prototype/discovery.py exact blob 9137acb97b33c7152b849c6ee883c92e417c52ed; missing study JSONs/numerical tests; restore/reconstruct and rerun |
+| DISC-02A | #4 | Partial source recovered; verification pending | research/prototype/acquisition.py exact blob 0a0350332a4605c4fb5c59d1f0a087d6dd0e2f67; missing tests; replay and benchmark; lower priority |
+| PUBLIC-01B/02 real experiment | #5 | Blocked for live inference; design/mock work ready | Runner integration, reviewed rubric, authorized endpoint/models/budget required |
+| Public deployment | #5 | Not verified | Review, authorization, real public URL and smoke check |
+| Later public stories, latent atlas, prediction, mechanistic research | roadmap | Planned | PRODUCT.md and DISCOVERY.md; evidence gates retained |
+
+## Verification ledger (do not promote old claims to new test evidence)
+- Previous local S01 report: 24/24 valid fixture attempts. Preserved at research/prototype/legacy-s01-report.md; original manifest/raw records absent. Prior session reported two passing CLI tests; no clean-checkout reproduction.
+- Previous DISC-01A: reported 864 fixture attempts, matrix 18×32; 108 held-out cells, selected rank zero; global MAE 1.648 vs additive/selected 1.906. Known rank-two simulation reported rank 2, MAE 0.0156 vs additive 0.3591; six local tests reported passed. Missing archived data and test files; reproducibility not established.
+- Previous DISC-02A: reported nine passing local tests; three-mask numerical simulation found disagreement-guided selection did not consistently outperform random; larger replay timed out. Treat as historical report only; no verified remote CI.
+- Public story: historical external NIST Table 7.5 dataset, six models. Exact values and SEM transcribed in code; earlier agent reported table verification. Fresh editorial and browser verification required. No fabricated raw response data. Browser tests committed; not yet executed/recorded on Git branch.
+- No first-party empirical model inference, scientific claims validated by own experiments, or paid model expenditure. No actual budget approval.
+
+## Next unblocked action
+Follow docs/HANDOFF.md step 1: verify PUBLIC-01A against original publication and run committed browser tests, then fix/report actual results in PR #6. In parallel where safe, reconstruct missing runner study/test files and run #2 using a mock provider. No paid calls until approval. If future sessions find newer work, reconcile this status to actual refs and evidence, do not restart completed work.
