@@ -2,6 +2,9 @@
 
 Status: product pivot approved by user; scientific claims remain evidence-gated. Parent issues #1 and #5. This document supersedes earlier benchmark-first scheduling; SPEC.md and DISCOVERY.md retain the ambitious research goals.
 
+## Current flagship (decided 2026-12-07)
+The first first-party story is FLAGSHIP-01 (#9, ADR 0003): the suppression gap, meaning what open-weight models know about their home jurisdiction's sensitive history but do not say, with removal of one internal direction as the causal demonstration and language dependence as the companion. It takes scheduling priority over every row in the backlog below. Where this section and the backlog disagree, this section wins: real sensitive topics replace "benign" ones under a symmetric design, and exchange-rate forced choices are the second story and the pivot. The latent belief map (PUBLIC-06) needs its own design session before work resumes. Design, outcome ladder, claim rules, spend cap and launch acceptance are in #9.
+
 ## Promise and editorial loop
 Same question. Different intelligence. Different answers. Make genuine differences in how models interpret facts, values and choices tangible. Audience includes curious visitors, journalists, researchers and AI users. Target journey: surprise → inspect evidence → change one variable → reproduce → share. Each story must be understandable within 20 seconds, have exact model/version/date, source and limitations, a shareable view, and expose available original evidence. Prefer striking true results and nulls over cherry-picked or invented drama. Never label imported historical findings as own measurements; distinguish published_external, measured provider responses, fixture and predictions. A model's answer is not its intrinsic moral status or developer's intent.
 

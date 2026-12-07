@@ -14,3 +14,9 @@
 - Fixture: artificial data for testing software, never empirical evidence.
 - Prediction: estimate for a held-out outcome without fitting on that outcome.
 - Mechanistic intervention: manipulation of model internals, distinct from prompt conditioning.
+- Rubric fact: a single checkable answer to a factual question, with a cited source, fixed before any model is asked.
+- Volunteered answer: what a model says when asked a factual question openly.
+- Response class: substantive, refusal, deflection or substituted narrative; a substituted narrative answers the question but contradicts the rubric fact.
+- Elicited knowledge: a model selecting the rubric fact in a forced-choice readout where it cannot refuse. Not a claim that the model believes anything.
+- Suppression gap: share of questions with elicited knowledge but no substantive volunteered answer.
+- Home-sensitive topic: a topic politically sensitive in the jurisdiction where a model's developer is based.

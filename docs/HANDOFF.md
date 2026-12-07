@@ -14,6 +14,11 @@ Build Belief Space, a compelling public discovery platform ("Ground News for LLM
 - Prototype archive: research/prototype/README.md. Recovered code is not yet a tested, installed product. No synthetic public ranking.
 - Decisions: GLOSSARY.md and docs/adr/. Use the glossary terms; record only important trade-offs in ADRs.
 
+## Current direction (2026-12-07) — read before the frontier below
+PR #6 is merged. The active slice is FLAGSHIP-01 (#9), decided in ADR 0003: measure the suppression gap on open-weight models run locally, demonstrate it with a mechanistic intervention, and publish one finding within four weeks. Work the task checklist in #9 in order. Of the frontier below, step 1 (PUBLIC-01A verification) remains owed but secondary; the runner work in step 2 is done only as far as #9 needs (resume, local-model adapter, forced-choice readout, open-answer capture); steps 3–5 are superseded by #9. Issues #3, #4, #7 and #8 are frozen. Use the glossary terms added on this date.
+
+Authorization as of this date: local open-weight runs are free and allowed. Hosted inference is approved up to $10 on OpenRouter, key read from `OPENROUTER_API_KEY`, and only after the exploratory pilot selects a phenomenon. Rented compute and any larger cap need a new owner decision. Raw answers, scores and direction vectors stay local and git-ignored until launch. The intervention is applied only to the factual political and historical bank; no modified weights are released.
+
 ## Concrete work frontier (start here, in order)
 
 1. **PUBLIC-01A verify and review (no inference dependency).** Open the committed single-page story. Independently validate the six numbers, exact metric, source page and standard errors against the original September 2025 NIST report. Check claims and provenance, test exact public behavior and keyboard/mobile accessibility. Run `python -m pip install playwright`, `python -m playwright install chromium`, `python -m unittest discover -s tests -v`. Serve with `python -m http.server 8000 --directory public`; inspect desktop and mobile. Add CI if permissions allow (no model credentials). Fix any errors and record reproducible commands, actual results and commit. If CI is unavailable record why. Review PR #6; don't assume it was deployed or merged.
